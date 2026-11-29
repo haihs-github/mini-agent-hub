@@ -1,26 +1,37 @@
 # BKAV HaiHS : Cấu hình khai báo các mô hình AI chạy trong hệ thống
 models:
-  - id: "llama-3.3-70b-versatile"
+  # Haihs: Groq đã gỡ llama-3.3-70b-versatile, đổi sang openai/gpt-oss-120b - start
+  # - id: "llama-3.3-70b-versatile"
+  - id: "openai/gpt-oss-120b"
+  # Haihs: Groq đã gỡ llama-3.3-70b-versatile, đổi sang openai/gpt-oss-120b - end
     provider: "langchain"
     temperature: 0.5
+    # Haihs: bỏ tên thương hiệu Bkav khỏi system prompt, giữ prompt trung tính - start
+    # đóng code cũ: system_prompt "Bạn là một trợ lý AI hữu ích được phát triển bởi Bkav. Hãy trả lời bằng tiếng Việt lịch sự và chính xác."
     system_prompt: |
-      Bạn là một trợ lý AI hữu ích được phát triển bởi Bkav.
+      Bạn là một trợ lý AI hữu ích.
       Hãy trả lời bằng tiếng Việt lịch sự và chính xác.
+    # Haihs: bỏ tên thương hiệu Bkav khỏi system prompt, giữ prompt trung tính - end
     features:
       supports_images: false
       max_images: 0
 
-  - id: "llama-3.2-11b-vision-preview"
-    provider: "langchain"
-    temperature: 0.5
-    system_prompt: |
-      Bạn là một trợ lý AI phân tích hình ảnh và trả lời các câu hỏi từ người dùng.
-      Hãy phản hồi bằng tiếng Việt thân thiện, rõ ràng.
-    features:
-      supports_images: true
-      max_images: 5
+  # Haihs: Groq đã ngừng llama-3.2-11b-vision-preview, chưa có model vision thay thế, ẩn model - start
+  # - id: "llama-3.2-11b-vision-preview"
+  #   provider: "langchain"
+  #   temperature: 0.5
+  #   system_prompt: |
+  #     Bạn là một trợ lý AI phân tích hình ảnh và trả lời các câu hỏi từ người dùng.
+  #     Hãy phản hồi bằng tiếng Việt thân thiện, rõ ràng.
+  #   features:
+  #     supports_images: true
+  #     max_images: 5
+  # Haihs: Groq đã ngừng llama-3.2-11b-vision-preview, chưa có model vision thay thế, ẩn model - end
 
-  - id: "mixtral-8x7b-32768"
+  # Haihs: Groq đã ngừng mixtral-8x7b-32768, đổi sang openai/gpt-oss-20b - start
+  # - id: "mixtral-8x7b-32768"
+  - id: "openai/gpt-oss-20b"
+  # Haihs: Groq đã ngừng mixtral-8x7b-32768, đổi sang openai/gpt-oss-20b - end
     provider: "langchain"
     temperature: 0.5
     system_prompt: |
@@ -30,20 +41,44 @@ models:
       supports_images: false
       max_images: 0
 
-  - id: "flowise"
-    provider: "flowise"
-    temperature: 0.5
-    system_prompt: ""
-    features:
-      supports_images: true
-      max_images: 1
-
-  - id: "qwen/qwen3.6-27b"
+  # Haihs: thêm model Gemini (cần GOOGLE_API_KEY, đổi sang gemini-3.5-flash vì 2.5 bị 404) - start
+  # đóng code cũ: id "gemini-2.5-flash" bị Google trả 404 cho tài khoản mới, dùng gemini-3.5-flash
+  - id: "gemini-3.5-flash"
     provider: "langchain"
     temperature: 0.5
+    # Haihs: bỏ tên thương hiệu Bkav khỏi system prompt, giữ prompt trung tính - start
+    # đóng code cũ: system_prompt "Bạn là một trợ lý AI hữu ích được phát triển bởi Bkav. Hãy trả lời bằng tiếng Việt lịch sự và chính xác."
     system_prompt: |
-      Bạn là một trợ lý AI hữu ích được phát triển bởi Bkav dựa trên mô hình Qwen.
+      Bạn là một trợ lý AI hữu ích.
       Hãy trả lời bằng tiếng Việt lịch sự và chính xác.
+    # Haihs: bỏ tên thương hiệu Bkav khỏi system prompt, giữ prompt trung tính - end
+    features:
+      supports_images: true
+      max_images: 5
+  # Haihs: thêm model Gemini (cần GOOGLE_API_KEY, đổi sang gemini-3.5-flash vì 2.5 bị 404) - end
+
+  # Haihs: bỏ model flowise theo yêu cầu, ẩn model - start
+  # - id: "flowise"
+  #   provider: "flowise"
+  #   temperature: 0.5
+  #   system_prompt: ""
+  #   features:
+  #     supports_images: true
+  #     max_images: 1
+  # Haihs: bỏ model flowise theo yêu cầu, ẩn model - end
+
+  # Haihs: Groq đã gỡ qwen3.6-27b (model_not_found), đổi sang qwen3.8-27b - start
+  # - id: "qwen/qwen3.6-27b"
+  - id: "qwen/qwen3.8-27b"
+  # Haihs: Groq đã gỡ qwen3.6-27b (model_not_found), đổi sang qwen3.8-27b - end
+    provider: "langchain"
+    temperature: 0.5
+    # Haihs: bỏ tên thương hiệu Bkav khỏi system prompt, giữ prompt trung tính - start
+    # đóng code cũ: system_prompt "Bạn là một trợ lý AI hữu ích được phát triển bởi Bkav dựa trên mô hình Qwen. Hãy trả lời bằng tiếng Việt lịch sự và chính xác."
+    system_prompt: |
+      Bạn là một trợ lý AI hữu ích.
+      Hãy trả lời bằng tiếng Việt lịch sự và chính xác.
+    # Haihs: bỏ tên thương hiệu Bkav khỏi system prompt, giữ prompt trung tính - end
     features:
       supports_images: true
       max_images: 5

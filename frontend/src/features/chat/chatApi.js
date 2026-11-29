@@ -27,7 +27,8 @@ export const createConversationApi = async (payload) => {
 
 // BKAV HaiHS : Lấy danh sách các mô hình AI hỗ trợ - start
 export const getAiModelsApi = async () => {
-  const response = await apiClient.get("/ai/models");
+  // const response = await apiClient.get("/ai/models"); // Haihs: đóng code cũ, route này không tồn tại ở backend (404) - start - end
+  const response = await apiClient.get("/conversations/models"); // Haihs: gọi đúng route backend để dropdown có model - start - end
   return response.data;
 };
 // BKAV HaiHS : Lấy danh sách các mô hình AI hỗ trợ - end

@@ -6,7 +6,8 @@ const yaml = require("js-yaml");
 class AiConfigManager {
   constructor() {
     this.configs = new Map();
-    this.defaultModelId = "llama-3.3-70b-versatile";
+    // this.defaultModelId = "llama-3.3-70b-versatile"; // Haihs: đóng code cũ, model đã bị Groq gỡ - start - end
+    this.defaultModelId = "openai/gpt-oss-120b"; // Haihs: model mặc định mới còn sống trên Groq - start - end
     this.#loadConfigs();
   }
 

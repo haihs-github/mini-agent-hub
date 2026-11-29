@@ -2,6 +2,7 @@ const fs = require("fs");
 const { Readable } = require("stream");
 const { HumanMessage, AIMessage, SystemMessage } = require("@langchain/core/messages");
 const { ChatGroq } = require("@langchain/groq");
+const { ChatGoogleGenerativeAI } = require("@langchain/google-genai"); // Haihs: tích hợp Gemini qua LangChain - start - end
 const { AISERVICE } = require("../../constants/aiServiceConst");
 const aiConfigManager = require("../../config/aiConfigManager");
 const BaseProvider = require("./baseProvider");
@@ -17,11 +18,25 @@ class LangchainProvider extends BaseProvider {
   async generateStream(prompt, historyMessages, signal) {
     const config = aiConfigManager.getModelConfig(this.modelName);
 
-    const chatModel = new ChatGroq({
-      model: this.modelName,
-      apiKey: process.env.GROQ_API_KEY,
-      temperature: config.temperature,
-    });
+    // Haihs: đóng code cũ, chọn class theo vendor để hỗ trợ Gemini - start
+    // const chatModel = new ChatGroq({
+    //   model: this.modelName,
+    //   apiKey: process.env.GROQ_API_KEY,
+    //   temperature: config.temperature,
+    // });
+    // shortcut: nhận diện vendor theo prefix tên model, nâng cấp thành trường vendor trong YAML khi có vendor thứ 3
+    const chatModel = this.modelName.startsWith("gemini")
+      ? new ChatGoogleGenerativeAI({
+          model: this.modelName,
+          apiKey: process.env.GOOGLE_API_KEY,
+          temperature: config.temperature,
+        })
+      : new ChatGroq({
+          model: this.modelName,
+          apiKey: process.env.GROQ_API_KEY,
+          temperature: config.temperature,
+        });
+    // Haihs: đóng code cũ, chọn class theo vendor để hỗ trợ Gemini - end
 
     const formattedMessages = [];
 

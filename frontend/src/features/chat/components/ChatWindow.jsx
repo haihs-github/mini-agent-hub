@@ -19,7 +19,8 @@ const ChatWindow = ({
   hasMoreMessages,
   isLoadingMore,
 }) => {
-  const [selectedModel, setSelectedModel] = useState("qwen/qwen3.6-27b");
+  // const [selectedModel, setSelectedModel] = useState("qwen/qwen3.6-27b"); // Haihs: đóng code cũ, model đã bị Groq gỡ - start - end
+  const [selectedModel, setSelectedModel] = useState("qwen/qwen3.8-27b"); // Haihs: model mặc định mới - start - end
   const [models, setModels] = useState([]);
 
   // BKAV HaiHS : Tải danh sách model AI hoạt động từ Backend - start
@@ -31,7 +32,8 @@ const ChatWindow = ({
           setModels(res.data);
           // Chọn model đầu tiên làm mặc định nếu có danh sách và model cũ không tồn tại trong danh sách mới
           if (Array.isArray(res.data) && res.data.length > 0) {
-            const hasDefault = res.data.some((m) => m.id === "qwen/qwen3.6-27b");
+            // const hasDefault = res.data.some((m) => m.id === "qwen/qwen3.6-27b"); // Haihs: đóng code cũ, model đã bị Groq gỡ - start - end
+            const hasDefault = res.data.some((m) => m.id === "qwen/qwen3.8-27b"); // Haihs: model mặc định mới - start - end
             if (!hasDefault) {
               setSelectedModel(res.data[0].id);
             }
