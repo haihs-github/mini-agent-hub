@@ -15,6 +15,7 @@ const { generalLimiter } = require("./middlewares/rateLimitMiddleware");
 // BKAV HaiHS : Import global rate limiter - end
 
 const app = express();
+app.set("trust proxy", 1); // Haihs: lấy đúng IP khách khi chạy sau reverse proxy - start - end
 
 // Middleware cấu hình chung
 // BKAV HaiHS : Cap nhat CORS de cho phep gui kem cookie - start
