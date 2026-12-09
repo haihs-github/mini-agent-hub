@@ -1,0 +1,39 @@
+# Created by Haihs on 09/12/2026
+# Chạy toàn bộ hệ thống trên server: reverse proxy, frontend, backend, PostgreSQL, Redis.
+# Cần có trên server (không đưa lên Git):
+#   .env                       DOMAIN=..., DB_PASSWORD=...
+#   backend/.env               xem backend/.env.example (host DB là "db", Redis là "redis")
+#   frontend/.env.production   VITE_API_URL=https://<DOMAIN>/api
+services:
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?thiếu DOMAIN trong file .env}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    volumes: ["uploads:/app/uploads"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?thiếu DB_PASSWORD trong file .env}
+      POSTGRES_DB: mini_agenthub
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+volumes: { caddy_data: {}, uploads: {}, pgdata: {} }
